@@ -28,18 +28,16 @@ story
 ## THE WARD — upper level
 ## ===========================================================================
 
-create the Receiving Room
+create the Receiving Room aka reception, lobby
   a room
-  aka reception, lobby
   east to the Corridor
 
   Fluorescent tubes buzz overhead, one flickering at the far end. A long
   counter divides the room — scuffed linoleum on your side, dark wood on the
   other. A door leads east.
 
-create the Corridor
+create the Corridor aka hallway, hall
   a room
-  aka hallway, hall
   east to the Treatment Room
   down to the Stairwell
   down is blocked while the trapdoor is hidden: no-trapdoor
@@ -52,9 +50,8 @@ create the Corridor
     breathing. The cracks between them are veins. The hallway is a throat
     and you are inside it.
 
-create the Treatment Room
+create the Treatment Room aka treatment
   a room
-  aka treatment
 
   A reclining chair bolted to the floor, surrounded by drainage channels cut
   into the concrete. Instrument trays line the east wall. A faded note is
@@ -64,18 +61,16 @@ create the Treatment Room
 ## THE BASEMENT — middle level
 ## ===========================================================================
 
-create the Stairwell
+create the Stairwell aka stairs, steps
   a room
-  aka stairs, steps
   south to the Laboratory
 
   Concrete steps descend to a landing. The air turns cold and damp. Pipes run
   along the ceiling, sweating with condensation. The trapdoor opens above. A
   passage continues south to the laboratory.
 
-create the Laboratory
+create the Laboratory aka lab
   a room
-  aka lab
   east to the Cold Storage
   south to the Cistern
   south is blocked while normal: no-south-exit
@@ -95,9 +90,8 @@ create the Laboratory
     At the south end, the floor has split open — a wound with smooth,
     glistening edges. A dark passage descends through it.
 
-create the Cold Storage
+create the Cold Storage aka cold room, freezer, storage
   a room
-  aka cold room, freezer, storage
 
   The temperature drops immediately. Your breath fogs. Racks of specimen jars
   line the walls, filled with amber fluid. A heavy metal cabinet stands
@@ -118,10 +112,9 @@ create the Depths
     stop ambient when client has sound
   end after
 
-create the Cistern
+create the Cistern aka chamber, water chamber
   a room
   in the Depths
-  aka chamber, water chamber
   down to the Source
   down is blocked while the iron valve is idle: no-drain
   states: sealed, breached
@@ -158,10 +151,9 @@ create the Cistern
     change the Cistern to breached
   end after
 
-create the Source
+create the Source aka the source
   a room
   in the Depths
-  aka the source
 
   A space that should not exist beneath a building this size. The walls are
   membranes, translucent and veined. Light comes from inside them — a slow
@@ -187,17 +179,15 @@ create the Patient
 ## THE WARD — things
 ## ===========================================================================
 
-create the fluorescent tubes
+create the fluorescent tubes aka tubes, lights, fluorescent lights, fluorescents
   a thing
-  aka tubes, lights, fluorescent lights, fluorescents
   scenery, plural
   in the Receiving Room
 
   Long glass tubes behind plastic diffusers. One flickers in a broken rhythm.
 
-create the long counter
-  a thing
-  aka counter, desk, reception desk
+create the long counter aka counter, desk, reception desk
+  a thing, singular
   scenery
   in the Receiving Room
 
@@ -205,9 +195,8 @@ create the long counter
   is dark wood, polished once but not recently. Under the counter, scratched
   into the wood: THEY BUILT DOWN BEFORE THEY BUILT UP.
 
-create the intake form
-  a thing
-  aka form, paper, document
+create the intake form aka form, paper, document
+  a thing, singular
   scenery, readable
   in the Receiving Room
 
@@ -219,9 +208,8 @@ create the intake form
       Patient exhibits reduced perception. Corrective lenses issued.
   end on
 
-create the spectacles
+create the spectacles aka glasses, lenses, specs, corrective lenses
   a thing
-  aka glasses, lenses, specs, corrective lenses
   wearable, plural
   in the Receiving Room
 
@@ -237,18 +225,16 @@ create the spectacles
       forward into clarity.
   end after
 
-create the trapdoor
-  a thing
-  aka trap door, hatch, door in floor
+create the trapdoor aka trap door, hatch, door in floor
+  a thing, singular
   scenery
   states: hidden, revealed
 
   A heavy trapdoor set into the floor, propped open against the wall. A
   recessed handle is set into the frame. Stairs descend into darkness.
 
-create the white tiles
+create the white tiles aka tiles, tile, floor, floor tiles
   a thing
-  aka tiles, tile, floor, floor tiles
   scenery, plural
   in the Corridor
 
@@ -260,9 +246,8 @@ create the white tiles
     the inhale and settles on the exhale. The grout between them is wet and
     warm.
 
-create the reclining chair
-  a thing
-  aka chair, recliner, seat, crouching thing, thing
+create the reclining chair aka chair, recliner, seat, crouching thing, thing
+  a thing, singular
   scenery
   in the Treatment Room
 
@@ -273,9 +258,8 @@ create the reclining chair
     It has four legs and a flat back. You know it is a chair. It does not
     look like a chair. Its leather is skin. Its restraints are tendons.
 
-create the instrument trays
+create the instrument trays aka trays, steel trays, instruments, bone shelves, shelves
   a thing
-  aka trays, steel trays, instruments, bone shelves, shelves
   scenery, plural
   in the Treatment Room
 
@@ -286,9 +270,8 @@ create the instrument trays
     They are not steel. They are cartilage, smooth and pale, arranged like
     ribs along the wall.
 
-create the faded note
-  a thing
-  aka note, wall note
+create the faded note aka note, wall note
+  a thing, singular
   scenery, readable
   in the Treatment Room
 
@@ -305,9 +288,8 @@ create the faded note
 ## THE BASEMENT — things
 ## ===========================================================================
 
-create the sweating pipes
+create the sweating pipes aka pipes, ceiling pipes, arteries
   a thing
-  aka pipes, ceiling pipes, arteries
   scenery, plural
   in the Stairwell
 
@@ -318,25 +300,22 @@ create the sweating pipes
     They pulse. The condensation is warm now, and slightly viscous. These
     are not pipes. They have never been pipes.
 
-create the pipe wrench
-  a thing
-  aka wrench, tool
+create the pipe wrench aka wrench, tool
+  a thing, singular
   in the Stairwell
 
   Heavy steel with a rusted jaw. The grip is worn smooth.
 
-create the workbenches
+create the workbenches aka benches, work benches, tables
   a thing
-  aka benches, work benches, tables
-  scenery, plural
+  scenery, plural of workbench
   in the Laboratory
 
   Slate-topped benches scored with knife marks and chemical burns. Numbered
   brass plates read 1 through 12, but benches 7 through 10 are missing.
 
-create the lab plaque
-  a thing
-  aka plaque, brass plaque
+create the lab plaque aka plaque, brass plaque
+  a thing, singular
   scenery, readable
   in the Laboratory
 
@@ -348,9 +327,8 @@ create the lab plaque
       not operate without authorization.
   end on
 
-create the glass case
-  a thing
-  aka case, display case, display, glass, cabinet, glass cabinet
+create the glass case aka case, display case, display, glass, cabinet, glass cabinet
+  a thing, singular
   scenery, smashable
   states: intact, shattered
 
@@ -366,15 +344,13 @@ create the glass case
       to the frame.
   end on
 
-create the brass key
-  a thing
-  aka key, ornate key, snowflake key
+create the brass key aka key, ornate key, snowflake key
+  a thing, singular
 
   Ornate, warm to the touch. The bow is stamped with a snowflake.
 
-create the specimen jars
+create the specimen jars aka jars, specimens, bottles, organs, sacs
   a thing
-  aka jars, specimens, bottles, organs, sacs
   scenery, plural
   in the Cold Storage
 
@@ -386,9 +362,8 @@ create the specimen jars
     twitches when you look directly at it. They are alive. They have always
     been alive.
 
-create the metal cabinet
-  a container
-  aka cabinet, locker, snowflake cabinet, iron ribcage, ribcage
+create the metal cabinet aka cabinet, locker, snowflake cabinet, iron ribcage, ribcage
+  a container, singular
   scenery, openable, lockable with the brass key
   starts locked
   in the Cold Storage
@@ -399,9 +374,8 @@ create the metal cabinet
     What you called a cabinet is a cage of fused iron bones. It stands open
     like a chest cavity after surgery.
 
-create the glass dish
-  a thing
-  aka dish, petri dish
+create the glass dish aka dish, petri dish
+  a thing, singular
   scenery, readable
   in the metal cabinet
 
@@ -412,9 +386,8 @@ create the glass dish
       PERCEPTUAL AGENT — STAGE 2 THERAPY. CONSUME FOR ACCESS TO LOWER LEVELS.
   end on
 
-create the grey fungus
-  a thing
-  aka fungus, gray fungus, mushroom, growth
+create the grey fungus aka fungus, gray fungus, mushroom, growth
+  a thing, singular of grey fungi
   edible
   in the metal cabinet
 
@@ -440,9 +413,8 @@ create the grey fungus
 ## THE DEPTHS — things
 ## ===========================================================================
 
-create the dark water
-  a thing
-  aka water, pool, liquid
+create the dark water aka water, pool, liquid
+  a thing, singular
   scenery
   in the Cistern
 
@@ -461,9 +433,8 @@ create the dark water
       Drk watr. It movs but you c4nt tell which w@y.
   end on
 
-create the iron valve
-  a thing
-  aka valve, handle, T-handle, t-handle
+create the iron valve aka valve, handle, T-handle, t-handle
+  a thing, singular
   scenery, drainable
   in the Cistern
   states: idle, turned
@@ -485,9 +456,8 @@ create the iron valve
       The handle can turn left or right. Choose carefully.
   end on
 
-create the instructional sign
-  a thing
-  aka sign, instructions, notice
+create the instructional sign aka sign, instructions, notice
+  a thing, singular
   scenery, readable
   in the Cistern
 
@@ -513,9 +483,8 @@ create the instructional sign
       bl1nk.
   end on
 
-create the drainage grate
-  a thing
-  aka grate, drain, floor grate
+create the drainage grate aka grate, drain, floor grate
+  a thing, singular
   scenery
   in the Cistern
 
@@ -530,9 +499,8 @@ create the drainage grate
       into darkness.
   end on
 
-create the membrane walls
+create the membrane walls aka walls, wall, membranes, membrane
   a thing
-  aka walls, wall, membranes, membrane
   scenery, plural
   in the Source
 
@@ -546,9 +514,8 @@ create the membrane walls
       shad0ws.
   end on
 
-create the stone basin
-  a thing
-  aka basin, bowl
+create the stone basin aka basin, bowl
+  a thing, singular
   scenery
   in the Source
 
