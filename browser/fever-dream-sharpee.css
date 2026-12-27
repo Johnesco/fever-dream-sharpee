@@ -126,6 +126,115 @@ html[data-theme="modern-dark"][data-mood-zone="source"] {
   animation: fd-fungus-flash 2.5s ease-out forwards;
 }
 
+/* ── One-off events. Each is a `transition-<kind>` class the story's
+      `emit media-transition` puts on .sharpee-window for its durationMs; the
+      overlay is the window's ::before, so nothing here needs script. ───── */
+
+.sharpee-window.transition-spray::before,
+.sharpee-window.transition-drain::before,
+.sharpee-window.transition-flood::before,
+.sharpee-window.transition-basin::before,
+.sharpee-window.transition-wound::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10003;
+}
+
+/* Spray in the cistern: glitch + static (1.5s), then corruption */
+@keyframes fd-spray-glitch {
+  0%   { filter: none; }
+  10%  { filter: hue-rotate(90deg) invert(0.1); }
+  12%  { filter: none; }
+  30%  { filter: hue-rotate(-60deg) invert(0.15); }
+  33%  { filter: none; }
+  50%  { filter: hue-rotate(120deg) saturate(2); }
+  53%  { filter: none; }
+  70%  { filter: invert(0.2) hue-rotate(-90deg); }
+  73%  { filter: none; }
+  85%  { filter: hue-rotate(45deg) invert(0.08); }
+  88%  { filter: none; }
+  100% { filter: none; }
+}
+@keyframes fd-static-flash {
+  0%   { opacity: 0; }
+  5%   { opacity: 0.3; }
+  10%  { opacity: 0; }
+  15%  { opacity: 0.2; }
+  20%  { opacity: 0; }
+  40%  { opacity: 0.15; }
+  42%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+.sharpee-window.transition-spray {
+  animation: fd-spray-glitch 1.5s steps(1) forwards;
+}
+.sharpee-window.transition-spray::before {
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px,
+              rgba(255, 255, 255, 0.08) 2px, rgba(255, 255, 255, 0.08) 3px);
+  animation: fd-static-flash 1.5s steps(1) forwards;
+}
+
+/* Valve left: a short shake and the water draining away (2s) */
+@keyframes fd-drain-shake {
+  0%   { transform: translate(0, 0); }
+  15%  { transform: translate(-2px, 1px); }
+  30%  { transform: translate(3px, -2px); }
+  50%  { transform: translate(-2px, 1px); }
+  70%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes fd-drain-fade {
+  0%   { opacity: 0.25; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(100%); }
+}
+.sharpee-window.transition-drain {
+  animation: fd-drain-shake 0.5s ease-out;
+}
+.sharpee-window.transition-drain::before {
+  background: linear-gradient(to bottom, transparent 30%, rgba(60, 100, 140, 0.15) 60%, rgba(40, 80, 120, 0.25) 100%);
+  animation: fd-drain-fade 2s ease-in forwards;
+}
+
+/* Valve right: the water rising (3s) */
+@keyframes fd-flood-rise {
+  0%   { transform: translateY(100%); opacity: 0.3; }
+  60%  { transform: translateY(20%); opacity: 0.4; }
+  100% { transform: translateY(0%); opacity: 0.5; }
+}
+.sharpee-window.transition-flood::before {
+  background: linear-gradient(to top, rgba(20, 40, 60, 0.5) 0%, rgba(30, 50, 70, 0.3) 40%,
+              rgba(20, 40, 60, 0.15) 70%, transparent 100%);
+  animation: fd-flood-rise 3s ease-in forwards;
+}
+
+/* The basin: a radial amber and white flash (3s) */
+@keyframes fd-basin-flash {
+  0%   { opacity: 0; transform: scale(0.3); }
+  20%  { opacity: 0.6; transform: scale(0.8); }
+  50%  { opacity: 0.8; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(2); }
+}
+.sharpee-window.transition-basin::before {
+  inset: -50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 240, 0.6) 0%, rgba(224, 176, 64, 0.3) 30%,
+              rgba(192, 152, 64, 0.1) 50%, transparent 70%);
+  animation: fd-basin-flash 3s ease-out forwards;
+}
+
+/* The wound opening: a red-amber vignette pulse (1.5s) */
+@keyframes fd-wound-pulse {
+  0%   { opacity: 0; }
+  30%  { opacity: 0.5; }
+  60%  { opacity: 0.3; }
+  100% { opacity: 0; }
+}
+.sharpee-window.transition-wound::before {
+  box-shadow: inset 0 0 80px 20px rgba(160, 60, 30, 0.4), inset 0 0 160px 40px rgba(140, 50, 20, 0.2);
+  animation: fd-wound-pulse 1.5s ease-out forwards;
+}
+
 /* ── Clarity (after the fungus): warmer palettes where the Inform 7 edition
       had them; the Cistern and the Source keep their own. ───────────────── */
 
@@ -212,6 +321,124 @@ html[data-perception="clarity"] .sharpee-window::after {
   animation: fd-clarity-vignette 40s ease-in-out forwards;
 }
 
+/* ── Corruption (after the spray): violet Cistern and Source, chromatic
+      aberration on the text, a flicker of static. Kept beside clarity, as in
+      the Inform 7 edition, so the warmer rooms stay warm. ──────────────── */
+
+html[data-theme="modern-dark"][data-corruption][data-mood-zone="cistern"] {
+  --theme-bg: #120a18; --theme-text: #c0a8d0; --theme-bg-alt: #1a1028; --theme-text-muted: #785898;
+  --theme-accent: #a060c8; --theme-border: #201438; --theme-menu-bg: #1a1028; --theme-accent-text: #120a18;
+}
+html[data-theme="modern-dark"][data-corruption][data-mood-zone="source"] {
+  --theme-bg: #140a1a; --theme-text: #d0b0d8; --theme-bg-alt: #1e1030; --theme-text-muted: #8860a0;
+  --theme-accent: #c070d8; --theme-border: #281840; --theme-menu-bg: #1e1030; --theme-accent-text: #140a1a;
+}
+
+@keyframes fd-chromatic-flicker {
+  0%, 89%, 100% { text-shadow: none; }
+  90% { text-shadow: -1px 0 rgba(255, 60, 60, 0.3), 1px 0 rgba(60, 60, 255, 0.3); }
+  93% { text-shadow: 1px 0 rgba(255, 60, 60, 0.2), -1px 0 rgba(60, 60, 255, 0.2); }
+  95% { text-shadow: none; }
+}
+@keyframes fd-static-overlay {
+  0%, 92%, 100% { opacity: 0; }
+  93%  { opacity: 0.04; }
+  95%  { opacity: 0; }
+  96%  { opacity: 0.03; }
+  97%  { opacity: 0; }
+}
+html[data-corruption] #main-window {
+  animation: fd-chromatic-flicker 6s steps(1) infinite;
+}
+html[data-corruption] #main-window::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px,
+              rgba(255, 255, 255, 0.06) 2px, rgba(255, 255, 255, 0.06) 3px);
+  animation: fd-static-overlay 8s steps(1) infinite;
+}
+
+/* ── Medical monitor intro: a cold clinical display until the first command.
+      src/mood.ts sets data-monitor="intro", then "fade" for 2.5s. The colors
+      apply to the default theme only; the scanlines and vignette to all. ── */
+
+html[data-theme="modern-dark"][data-monitor="intro"] {
+  --theme-bg: #060a0a; --theme-text: #70b0a0; --theme-bg-alt: #70b0a0; --theme-text-muted: #060a0a;
+  --theme-accent: #70b0a0; --theme-border: #1a2a26; --theme-menu-bg: #0a1210; --theme-accent-text: #060a0a;
+  transition: none;
+}
+html[data-theme="modern-dark"][data-monitor="fade"] {
+  transition:
+    --theme-bg 2.5s ease, --theme-bg-alt 2.5s ease, --theme-text 2.5s ease, --theme-text-muted 2.5s ease,
+    --theme-accent 2.5s ease, --theme-border 2.5s ease, --theme-menu-bg 2.5s ease;
+}
+
+@keyframes fd-monitor-flicker {
+  0%, 100% { opacity: 1; }
+  5%       { opacity: 0.92; }
+  8%       { opacity: 1; }
+  50%      { opacity: 0.96; }
+  52%      { opacity: 1; }
+  80%      { opacity: 0.94; }
+  83%      { opacity: 1; }
+}
+@keyframes fd-monitor-pulse {
+  0%, 100% { text-shadow: 0 0 4px rgba(112, 176, 160, 0.4), 0 0 10px rgba(112, 176, 160, 0.15); }
+  50%      { text-shadow: 0 0 6px rgba(112, 176, 160, 0.6), 0 0 16px rgba(112, 176, 160, 0.25); }
+}
+@keyframes fd-scanline-drift {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+html[data-theme="modern-dark"][data-monitor="intro"] #text-content,
+html[data-theme="modern-dark"][data-monitor="intro"] #input-area {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+html[data-theme="modern-dark"][data-monitor="intro"] #text-content {
+  animation: fd-monitor-flicker 5s steps(1) infinite, fd-monitor-pulse 3s ease-in-out infinite;
+}
+
+/* thin scanlines and darkened edges over the prose */
+html[data-monitor] #main-window::before,
+html[data-monitor] #main-window::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 2.5s ease;
+}
+html[data-monitor] #main-window::before {
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px,
+              rgba(0, 0, 0, 0.15) 3px, rgba(0, 0, 0, 0.15) 4px);
+}
+html[data-monitor] #main-window::after {
+  box-shadow: inset 0 0 80px 20px rgba(0, 0, 0, 0.5), inset 0 0 200px 50px rgba(0, 0, 0, 0.25);
+}
+html[data-monitor="fade"] #main-window::before,
+html[data-monitor="fade"] #main-window::after { opacity: 0; }
+
+/* the drifting scan bar */
+html[data-monitor="intro"] .sharpee-window::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 10002;
+  background: linear-gradient(to bottom, transparent, rgba(112, 176, 160, 0.04) 30%,
+              rgba(112, 176, 160, 0.08) 50%, rgba(112, 176, 160, 0.04) 70%, transparent);
+  animation: fd-scanline-drift 4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sharpee-window.transition-glass,
   .sharpee-window.transition-fungus,
@@ -222,4 +449,10 @@ html[data-perception="clarity"] .sharpee-window::after {
     box-shadow: inset 0 0 60px 15px rgba(160, 120, 40, 0.08), inset 0 0 120px 30px rgba(140, 100, 30, 0.04);
   }
   html[data-theme="modern-dark"][data-mood-zone] { transition: none; }
+  .sharpee-window[class*="transition-"],
+  .sharpee-window[class*="transition-"]::before,
+  html[data-corruption] #main-window,
+  html[data-corruption] #main-window::before,
+  html[data-monitor="intro"] #text-content,
+  html[data-monitor="intro"] .sharpee-window::after { animation: none; }
 }

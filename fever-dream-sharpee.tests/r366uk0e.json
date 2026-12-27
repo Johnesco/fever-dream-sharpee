@@ -2,6 +2,12 @@
   "cards": [
     {
       "assertions": {
+        "channels": [
+          {
+            "id": "transition.kind",
+            "is": "basin"
+          }
+        ],
         "contains": [
           "You reach in. It reaches back.",
           "The treatment is complete."

@@ -11,6 +11,12 @@
  *   ends, `data-perception="clarity"` goes on `<html>` and stays, switching
  *   the palettes and starting the 40s decay. Latched here, not read from the
  *   story, so a restore or restart does not reset it (restart is in flux).
+ * - Corruption: the same for the spray transition, on its own attribute
+ *   (`data-corruption`), so the clarity palettes stay where they apply.
+ * - Drain, flood, basin and wound are CSS alone: the transition class is
+ *   all they need.
+ * - Monitor intro: `data-monitor="intro"` from load until the first command,
+ *   then `"fade"` for 2.5s.
  */
 
 /** Room name (lower case, no leading article) → palette zone. */
@@ -29,6 +35,9 @@ const SHARD_COUNT = 20;
 const SHARD_LIFETIME_MS = 1500;
 /** Matches the story's `durationMs 2500` on the fungus transition. */
 const FUNGUS_RIPPLE_MS = 2500;
+/** Matches the story's `durationMs 1500` on the spray transition. */
+const SPRAY_GLITCH_MS = 1500;
+const MONITOR_FADE_MS = 2500;
 
 function zoneFor(roomName: string): string | undefined {
   const key = roomName.trim().toLowerCase().replace(/^the\s+/, '');
@@ -78,10 +87,26 @@ export function startMood(doc: Document = document): void {
     applyZone();
   }
 
+  // Monitor intro: the page opens as a clinical display and warms into the
+  // room's palette at the first command.
+  const input = doc.getElementById('command-input');
+  if (input) {
+    const root = doc.documentElement;
+    root.dataset.monitor = 'intro';
+    const endMonitor = (event: Event): void => {
+      if ((event as KeyboardEvent).key !== 'Enter') return;
+      input.removeEventListener('keydown', endMonitor);
+      root.dataset.monitor = 'fade';
+      doc.defaultView?.setTimeout(() => { delete root.dataset.monitor; }, MONITOR_FADE_MS);
+    };
+    input.addEventListener('keydown', endMonitor);
+  }
+
   const frame = doc.querySelector('.sharpee-window');
   if (frame) {
     let glassShown = false;
     let fungusShown = false;
+    let sprayShown = false;
     new MutationObserver(() => {
       const glass = frame.classList.contains('transition-glass');
       if (glass && !glassShown) spawnGlassShards(doc);
@@ -94,6 +119,14 @@ export function startMood(doc: Document = document): void {
         }, FUNGUS_RIPPLE_MS);
       }
       fungusShown = fungus;
+
+      const spray = frame.classList.contains('transition-spray');
+      if (spray && !sprayShown) {
+        doc.defaultView?.setTimeout(() => {
+          doc.documentElement.dataset.corruption = '';
+        }, SPRAY_GLITCH_MS);
+      }
+      sprayShown = spray;
     }).observe(frame, { attributes: true, attributeFilter: ['class'] });
   }
 }

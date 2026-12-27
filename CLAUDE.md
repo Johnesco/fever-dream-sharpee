@@ -72,9 +72,10 @@ Built output at the root (`play.html`, `game.js`, `*.css`, `lib/`, `sfx/`, `sour
 - [x] Tests document ported from the five transcripts and the walkthrough
 - [x] Mood overlay, phase 1 (#2): room zone palettes, glass-break shake and shards
 - [x] Mood overlay, clarity (#2): fungus ripple and flash, then warmer palettes, a 40s text decay and a vignette. The page latches clarity when it sees the transition, so a restore or restart does not carry or clear it (deferred while restart is in flux).
+- [x] Mood overlay, the rest of the Inform 7 page (#2): the spray glitch and static, then corruption latched on the page (violet Cistern and Source, chromatic flicker, a flicker of static); the valve drain and flood, the wound opening and the basin flash, each a `media-transition` beside its `play sound` and CSS alone; the medical monitor intro from load until the first command. Corruption sits on its own attribute (`data-corruption`) beside `data-perception="clarity"`, so the warmer rooms stay warm, as in the Inform 7 edition.
 
 ### Planned
-- [ ] Mood overlay, later phases (#2): spray/corruption, drain, flood, wound, basin, the monitor intro, and perception state that survives save/restore
+- [ ] Mood overlay (#2): perception state that survives save/restore and restart. Clarity and corruption are latched by the page today, so a restored session comes back without them, and the monitor intro plays on every load, a restored one included.
 - [ ] Smell and listen responses per room and state. The TypeScript declared the text but never wired the verbs; the strings are in `legacy/src/language.ts`.
 - [ ] Ship through IF Hub and retire `legacy/` once the Chord edition has been played end to end in the browser.
 

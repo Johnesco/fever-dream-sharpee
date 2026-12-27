@@ -26,6 +26,12 @@
     },
     {
       "assertions": {
+        "channels": [
+          {
+            "id": "transition.kind",
+            "is": "flood"
+          }
+        ],
         "contains": [
           "The water surges in. It does not stop."
         ]

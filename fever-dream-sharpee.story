@@ -162,6 +162,7 @@ create the Source aka the source
 
   after the player entering, once
     play sound wound-open
+    emit media-transition with kind "wound" and durationMs 1500 when client has transitions
   end after
 
 ## ===========================================================================
@@ -533,6 +534,7 @@ create the stone basin aka basin, bowl
 
   on the player touching
     play sound basin-touch
+    emit media-transition with kind "basin" and durationMs 3000 when client has transitions
     win basin-touch
   end on
 
@@ -559,6 +561,7 @@ define trait drainable
     it must be idle: valve-already-drained
     change it to turned
     play sound valve-screech
+    emit media-transition with kind "drain" and durationMs 2000 when client has transitions
     phrase valve-left
       Metal screams against metal as you force the valve left. The water
       shudders, then begins to drain — slowly at first, then in a sudden
@@ -570,6 +573,7 @@ define trait drainable
   on the player flooding
     it must be idle: valve-already-drained
     play sound valve-flood
+    emit media-transition with kind "flood" and durationMs 3000 when client has transitions
     kill the player valve-right
   end on
 end trait
@@ -656,6 +660,7 @@ define sequence the spray exposure
   1 turns later
     change the story to corruption
     play sound spray-hiss
+    emit media-transition with kind "spray" and durationMs 1500 when client has transitions
     phrase spray-exposure
 end sequence
 
