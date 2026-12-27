@@ -367,7 +367,9 @@ html[data-corruption] #main-window::before {
       apply to the default theme only; the scanlines and vignette to all. ── */
 
 html[data-theme="modern-dark"][data-monitor="intro"] {
-  --theme-bg: #060a0a; --theme-text: #70b0a0; --theme-bg-alt: #70b0a0; --theme-text-muted: #060a0a;
+  /* bg-alt is the menu bar and text-muted the command echoes: both stay readable.
+     The status bar is already accent on accent-text, so it inverts by itself. */
+  --theme-bg: #060a0a; --theme-text: #70b0a0; --theme-bg-alt: #0a1210; --theme-text-muted: #5a9688;
   --theme-accent: #70b0a0; --theme-border: #1a2a26; --theme-menu-bg: #0a1210; --theme-accent-text: #060a0a;
   transition: none;
 }
