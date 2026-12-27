@@ -3,6 +3,16 @@
     {
       "assertions": {
         "contains": [
+          "It wants to be touched."
+        ]
+      },
+      "command": "look in basin",
+      "id": "b4s1nl00",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
           "You reach in. It reaches back.",
           "The treatment is complete."
         ]

@@ -22,4 +22,5 @@ south
 south
 turn valve left
 down
+look in basin
 touch basin

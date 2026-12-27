@@ -100,6 +100,9 @@ When your vision steadies, the world has not returned to normal. It has gone fur
 Source
 A space that should not exist beneath a building this size. The walls are membranes, translucent and veined. Light comes from inside them — a slow amber pulse. A low stone basin sits in the center, holding something luminous, warm, and waiting.
 
+> look in basin
+The glow gathers where you look, the way a face turns toward its name. It is warm. It has been waiting. Your hand is already half raised. Looking is not enough. It wants to be touched.
+
 > touch basin
 You reach in. It reaches back.
 

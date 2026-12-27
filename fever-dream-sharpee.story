@@ -598,6 +598,13 @@ create the stone basin aka basin, bowl
       1t 1s n0t l1ght. It 1s att3ntion.
   end on
 
+  on the player searching
+    phrase basin-look-in
+      The glow gathers where you look, the way a face turns toward its name.
+      It is warm. It has been waiting. Your hand is already half raised.
+      Looking is not enough. It wants to be touched.
+  end on
+
   on the player touching
     play sound basin-touch
     emit media-transition with kind "basin" and durationMs 3000 when client has transitions
