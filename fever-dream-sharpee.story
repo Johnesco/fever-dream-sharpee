@@ -45,6 +45,11 @@ create the Corridor aka hallway, hall
   A long hallway tiled in white. Several tiles are cracked, revealing raw
   concrete beneath. The receiving room is west. The treatment room is east.
 
+  phrase detail while the trapdoor is revealed:
+    Between the cracked tiles, a seam runs the width of the floor — too
+    straight to be structural damage. It outlines a trapdoor. A recessed
+    handle sits flush with the tile. The way is down.
+
   phrase detail while not normal:
     The tiles pulse faintly, expanding and contracting like something
     breathing. The cracks between them are veins. The hallway is a throat
@@ -193,8 +198,11 @@ create the long counter aka counter, desk, reception desk
   in the Receiving Room
 
   Waist-high, dividing the room. Your side is scuffed linoleum. The far side
-  is dark wood, polished once but not recently. Under the counter, scratched
-  into the wood: THEY BUILT DOWN BEFORE THEY BUILT UP.
+  is dark wood, polished once but not recently.
+
+  phrase detail while the trapdoor is revealed:
+    Under the counter, scratched into the wood in letters too small for the
+    naked eye: THEY BUILT DOWN BEFORE THEY BUILT UP.
 
 create the intake form aka form, paper, document
   a thing, singular
@@ -205,8 +213,12 @@ create the intake form aka form, paper, document
   you do not recognize.
 
   on the player reading
-    phrase form-text
+    phrase form-text when the trapdoor is hidden
       Patient exhibits reduced perception. Corrective lenses issued.
+    phrase form-text-lenses when the trapdoor is revealed
+      Patient exhibits reduced perception. Corrective lenses issued. Beneath
+      it, in print too small for the naked eye: Stage 1 of 3. Patient to find
+      the lower level unassisted.
   end on
 
 create the spectacles aka glasses, lenses, specs, corrective lenses
@@ -280,9 +292,14 @@ create the faded note aka note, wall note
   yellowed.
 
   on the player reading
-    phrase note-text
+    phrase note-text when the trapdoor is hidden
       Re: access to the lower level. What you cannot see is still there. The
       corrective lenses are not optional. They are the first step.
+    phrase note-text-lenses when the trapdoor is revealed
+      Re: access to the lower level. What you cannot see is still there. The
+      corrective lenses are not optional. They are the first step. Lower on
+      the page, where the ink had seemed to fade to nothing: Stage 2 is kept
+      cold. Stage 3 is not kept. It waits below the water.
   end on
 
 ## ===========================================================================
@@ -357,6 +374,10 @@ create the specimen jars aka jars, specimens, bottles, organs, sacs
 
   Sealed with wax. Dark shapes suspended in amber fluid, beyond
   identification. Each jar has a patient number. None match.
+
+  phrase detail while normal and the trapdoor is revealed:
+    Through the lenses the labels resolve further. Under every number, in
+    print too fine to see before, is the same name. Yours.
 
   phrase detail while not normal:
     Not jars. Transparent sacs of membrane, each holding a dark shape that
@@ -476,12 +497,19 @@ create the instructional sign aka sign, instructions, notice
   end on
 
   on the player reading
-    phrase sign-text when not corruption
+    phrase sign-text when not corruption and the trapdoor is hidden
       CISTERN VALVE OPERATION — LEFT: drains cistern to sublevel. RIGHT:
       emergency flood (DO NOT OPERATE).
-    phrase sign-text-corrupt when corruption
+    phrase sign-text-lenses when not corruption and the trapdoor is revealed
+      CISTERN VALVE OPERATION — LEFT: drains cistern to sublevel. RIGHT:
+      emergency flood (DO NOT OPERATE). Along the bottom edge, in type finer
+      than a hair: LEFT. Whatever this sign says later, LEFT.
+    phrase sign-text-corrupt when corruption and the trapdoor is hidden
       LEFT dr--ns? Or was 1t R1GHT? Th3 w0rds r3arrange th3mselves wh3n you
       bl1nk.
+    phrase sign-text-corrupt-lenses when corruption and the trapdoor is revealed
+      LEFT dr--ns? Or was 1t R1GHT? Th3 w0rds r3arrange th3mselves wh3n you
+      bl1nk. 0nly the f1ne pr1nt al0ng the b0ttom edge h0lds still: LEFT.
   end on
 
 create the drainage grate aka grate, drain, floor grate

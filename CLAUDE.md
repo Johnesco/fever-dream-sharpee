@@ -57,6 +57,7 @@ Built output at the root (`play.html`, `game.js`, `*.css`, `lib/`, `sfx/`, `sour
 - The spray fires one turn after the first entry to the cistern (`define sequence the spray exposure`), so the "chamber is alive" description is seen once before corruption takes it. The TypeScript fired it on entry and the clarity text was never shown.
 - Story verbs (`smashing`, `draining`, `flooding`) dispatch through traits (`smashable`, `drainable`), not entity clauses; the loader refuses entity `on` clauses for story-defined actions. `turn valve` with no direction goes to the standard `turning` and prints the hint.
 - The trapdoor, the glass case, and the brass key start out of play and are moved into the world when the spectacles are worn or the case breaks. Chord has no "concealed" flag.
+- What the spectacles reveal keys off `the trapdoor is revealed`, which wearing them sets once: the Corridor's seam and handle, the message scratched under the counter, and fine print on the intake form, the faded note, the specimen jars and the valve sign (whose last line holds still after the spray). One-way, unlike the Inform 7 edition, where taking them off hides everything again.
 - The cabinet needs `starts locked`; `lockable with` alone leaves a container unlocked.
 - Transformed names from the TypeScript (crouching thing, bone shelves, arteries, organs, iron ribcage) survive as aliases, since Chord cannot rename an entity.
 - Turning the valve right kills the player with `kill the player valve-right`; the basin wins with `win basin-touch`. No scoring.

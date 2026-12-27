@@ -30,7 +30,8 @@
     {
       "assertions": {
         "contains": [
-          "Corridor"
+          "Corridor",
+          "It outlines a trapdoor."
         ]
       },
       "command": "east",

@@ -4,7 +4,8 @@
       "assertions": {
         "contains": [
           "LEFT: drains cistern to sublevel.",
-          "A hiss from the cracked pipes overhead."
+          "A hiss from the cracked pipes overhead.",
+          "Whatever this sign says later, LEFT."
         ],
         "states": [
           "story.state = corruption"

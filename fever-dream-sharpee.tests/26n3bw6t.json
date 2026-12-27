@@ -4,6 +4,9 @@
       "assertions": {
         "contains": [
           "Patient exhibits reduced perception."
+        ],
+        "notContains": [
+          "Stage 1 of 3"
         ]
       },
       "command": "read form",
@@ -14,7 +17,10 @@
       "assertions": {
         "contains": [
           "scuffed linoleum",
-          "THEY BUILT DOWN BEFORE THEY BUILT UP."
+          "polished once but not recently."
+        ],
+        "notContains": [
+          "THEY BUILT DOWN"
         ]
       },
       "command": "examine counter",
