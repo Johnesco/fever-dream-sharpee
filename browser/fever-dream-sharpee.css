@@ -47,7 +47,7 @@ html[data-theme="modern-dark"][data-mood-zone="laboratory"] {
 }
 html[data-theme="modern-dark"][data-mood-zone="coldstorage"] {
   --theme-bg: #0a0c18; --theme-text: #a8acd0; --theme-bg-alt: #101428; --theme-text-muted: #586898;
-  --theme-accent: #5868c0; --theme-border: #141838; --theme-menu-bg: #101428; --theme-accent-text: #0a0c18;
+  --theme-accent: #6878d0; --theme-border: #141838; --theme-menu-bg: #101428; --theme-accent-text: #0a0c18;
 }
 html[data-theme="modern-dark"][data-mood-zone="cistern"] {
   --theme-bg: #161008; --theme-text: #d0b880; --theme-bg-alt: #201808; --theme-text-muted: #907040;
