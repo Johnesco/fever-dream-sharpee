@@ -24,9 +24,8 @@ story
     play sound fungus-eat
   end on
 
-  on every turn while the trapdoor is revealed and not the player wears the spectacles
-    change the trapdoor to hidden
-    remove the trapdoor
+  on every turn while not the player wears the spectacles and ((the trapdoor is shut and the trapdoor is in the Corridor) or the glass case is in the Laboratory)
+    remove the trapdoor when the trapdoor is shut
     remove the glass case
     phrase spectacles-off
       The edges of the room soften. Whatever the lenses were showing you is
@@ -49,15 +48,20 @@ create the Corridor aka hallway, hall
   a room
   east to the Treatment Room
   down to the Stairwell
-  down is blocked while the trapdoor is hidden: no-trapdoor
+  down is blocked while the trapdoor is shut and not the player wears the spectacles: no-trapdoor
+  down is blocked while the trapdoor is shut and the player wears the spectacles: trapdoor-still-shut
 
   A long hallway tiled in white. Several tiles are cracked, revealing raw
   concrete beneath. The receiving room is west. The treatment room is east.
 
-  phrase detail while the trapdoor is revealed:
+  phrase detail while the trapdoor is shut and the player wears the spectacles:
     Between the cracked tiles, a seam runs the width of the floor — too
     straight to be structural damage. It outlines a trapdoor. A recessed
-    handle sits flush with the tile. The way is down.
+    handle sits flush with the tile, waiting to be pulled.
+
+  phrase detail while the trapdoor is lifted:
+    A trapdoor stands open in the floor, propped back against the wall.
+    Concrete steps lead down.
 
   phrase detail while not normal:
     The tiles pulse faintly, expanding and contracting like something
@@ -209,7 +213,7 @@ create the long counter aka counter, desk, reception desk
   Waist-high, dividing the room. Your side is scuffed linoleum. The far side
   is dark wood, polished once but not recently.
 
-  phrase detail while the trapdoor is revealed:
+  phrase detail while the player wears the spectacles:
     Under the counter, scratched into the wood in letters too small for the
     naked eye: THEY BUILT DOWN BEFORE THEY BUILT UP.
 
@@ -222,9 +226,9 @@ create the intake form aka form, paper, document
   you do not recognize.
 
   on the player reading
-    phrase form-text when the trapdoor is hidden
+    phrase form-text when not the player wears the spectacles
       Patient exhibits reduced perception. Corrective lenses issued.
-    phrase form-text-lenses when the trapdoor is revealed
+    phrase form-text-lenses when the player wears the spectacles
       Patient exhibits reduced perception. Corrective lenses issued. Beneath
       it, in print too small for the naked eye: Stage 1 of 3. Patient to find
       the lower level unassisted.
@@ -238,7 +242,6 @@ create the spectacles aka glasses, lenses, specs, corrective lenses
   Wire-rimmed with thick lenses. They feel heavier than they should.
 
   after the player wearing
-    change the trapdoor to revealed
     move the trapdoor to the Corridor
     move the glass case to the Laboratory
     phrase wear-spectacles
@@ -247,13 +250,39 @@ create the spectacles aka glasses, lenses, specs, corrective lenses
       forward into clarity.
   end after
 
-create the trapdoor aka trap door, hatch, door in floor
+create the trapdoor aka trap door, hatch, door in floor, handle, recessed handle, seam
   a thing, singular
-  scenery
-  states, reversible: hidden, revealed
+  scenery, pullable, openable
+  states: shut, lifted
 
-  A heavy trapdoor set into the floor, propped open against the wall. A
-  recessed handle is set into the frame. Stairs descend into darkness.
+  A section of floor cut to look like tiles.
+
+  on the player examining
+    phrase trapdoor-shut when the trapdoor is shut
+      A section of floor cut to look like tiles, but the seam gives it away.
+      A recessed handle sits flush with the surface. It looks made to be
+      pulled.
+    phrase trapdoor-lifted when the trapdoor is lifted
+      A heavy trapdoor, propped open against the wall on its hinge. Concrete
+      steps descend into darkness.
+  end on
+
+  on the player pulling
+    refuse when the trapdoor is lifted: trapdoor-already
+    change the trapdoor to lifted
+    phrase trapdoor-pulled
+  end on
+
+  on the player opening
+    refuse when the trapdoor is lifted: trapdoor-already
+    change the trapdoor to lifted
+    phrase trapdoor-pulled
+  end on
+
+  on the player closing
+    refuse when the trapdoor is lifted: trapdoor-stays
+    refuse when the trapdoor is shut: trapdoor-not-open
+  end on
 
 create the white tiles aka tiles, tile, floor, floor tiles
   a thing
@@ -301,10 +330,10 @@ create the faded note aka note, wall note
   yellowed.
 
   on the player reading
-    phrase note-text when the trapdoor is hidden
+    phrase note-text when not the player wears the spectacles
       Re: access to the lower level. What you cannot see is still there. The
       corrective lenses are not optional. They are the first step.
-    phrase note-text-lenses when the trapdoor is revealed
+    phrase note-text-lenses when the player wears the spectacles
       Re: access to the lower level. What you cannot see is still there. The
       corrective lenses are not optional. They are the first step. Lower on
       the page, where the ink had seemed to fade to nothing: Stage 2 is kept
@@ -384,7 +413,7 @@ create the specimen jars aka jars, specimens, bottles, organs, sacs
   Sealed with wax. Dark shapes suspended in amber fluid, beyond
   identification. Each jar has a patient number. None match.
 
-  phrase detail while normal and the trapdoor is revealed:
+  phrase detail while normal and the player wears the spectacles:
     Through the lenses the labels resolve further. Under every number, in
     print too fine to see before, is the same name. Yours.
 
@@ -506,17 +535,17 @@ create the instructional sign aka sign, instructions, notice
   end on
 
   on the player reading
-    phrase sign-text when not corruption and the trapdoor is hidden
+    phrase sign-text when not corruption and not the player wears the spectacles
       CISTERN VALVE OPERATION — LEFT: drains cistern to sublevel. RIGHT:
       emergency flood (DO NOT OPERATE).
-    phrase sign-text-lenses when not corruption and the trapdoor is revealed
+    phrase sign-text-lenses when not corruption and the player wears the spectacles
       CISTERN VALVE OPERATION — LEFT: drains cistern to sublevel. RIGHT:
       emergency flood (DO NOT OPERATE). Along the bottom edge, in type finer
       than a hair: LEFT. Whatever this sign says later, LEFT.
-    phrase sign-text-corrupt when corruption and the trapdoor is hidden
+    phrase sign-text-corrupt when corruption and not the player wears the spectacles
       LEFT dr--ns? Or was 1t R1GHT? Th3 w0rds r3arrange th3mselves wh3n you
       bl1nk.
-    phrase sign-text-corrupt-lenses when corruption and the trapdoor is revealed
+    phrase sign-text-corrupt-lenses when corruption and the player wears the spectacles
       LEFT dr--ns? Or was 1t R1GHT? Th3 w0rds r3arrange th3mselves wh3n you
       bl1nk. 0nly the f1ne pr1nt al0ng the b0ttom edge h0lds still: LEFT.
   end on
@@ -653,6 +682,13 @@ extend action touching
   grammar
     reach into the target
 
+extend action pulling
+  grammar
+    lift the target
+    raise the target
+    pull up the target
+    pull on the target
+
 ## ===========================================================================
 ## SOUND — assets/sfx/, from the Inform 7 original
 ## ===========================================================================
@@ -671,6 +707,24 @@ define sound drone-horror from "sfx/drone-horror.ogg"
 ## ===========================================================================
 
 define phrases en-US
+  trapdoor-still-shut:
+    The trapdoor is shut. Its recessed handle sits flush with the tile,
+    waiting to be pulled.
+
+  trapdoor-pulled:
+    You hook two fingers under the handle and pull. A square of tile lifts
+    on a hidden hinge and swings back against the wall. Cold air rises from
+    below. Concrete steps lead down.
+
+  trapdoor-stays:
+    You would rather not seal yourself away from the only way back up.
+
+  trapdoor-not-open:
+    It is not open.
+
+  trapdoor-already:
+    The trapdoor is already open.
+
   no-trapdoor:
     The floor is solid tile. There is no way down.
   no-south-exit:

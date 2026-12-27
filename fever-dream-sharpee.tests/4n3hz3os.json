@@ -18,69 +18,10 @@
         "contains": [
           "You put on the spectacles.",
           "details you missed before push forward into clarity."
-        ],
-        "states": [
-          "the trapdoor is revealed"
         ]
       },
       "command": "wear spectacles",
       "id": "uar7no68",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "contains": [
-          "THEY BUILT DOWN BEFORE THEY BUILT UP."
-        ]
-      },
-      "command": "examine counter",
-      "id": "k7q2mxc1",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "contains": [
-          "Stage 1 of 3."
-        ]
-      },
-      "command": "read form",
-      "id": "k7q2mxc2",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "contains": [
-          "The edges of the room soften."
-        ],
-        "states": [
-          "the trapdoor is hidden"
-        ]
-      },
-      "command": "take off spectacles",
-      "id": "k7q2mxc3",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "notContains": [
-          "THEY BUILT DOWN"
-        ]
-      },
-      "command": "examine counter",
-      "id": "k7q2mxc4",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "contains": [
-          "The room sharpens"
-        ],
-        "states": [
-          "the trapdoor is revealed"
-        ]
-      },
-      "command": "wear spectacles",
-      "id": "k7q2mxc5",
       "type": "turn"
     },
     {
@@ -92,6 +33,32 @@
       },
       "command": "east",
       "id": "879jze7p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The trapdoor is shut."
+        ],
+        "states": [
+          "player.location = Corridor"
+        ]
+      },
+      "command": "down",
+      "id": "h4n2dl01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swings back against the wall"
+        ],
+        "states": [
+          "the trapdoor is lifted"
+        ]
+      },
+      "command": "pull handle",
+      "id": "h4n2dl02",
       "type": "turn"
     },
     {

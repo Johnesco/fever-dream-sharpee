@@ -1,0 +1,210 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take spectacles",
+      "id": "sp3c0a01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The room sharpens"
+        ]
+      },
+      "command": "wear spectacles",
+      "id": "sp3c0a02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It outlines a trapdoor."
+        ]
+      },
+      "command": "east",
+      "id": "sp3c0a03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swings back against the wall"
+        ],
+        "states": [
+          "the trapdoor is lifted"
+        ]
+      },
+      "command": "open trapdoor",
+      "id": "sp3c0a04",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the only way back up"
+        ]
+      },
+      "command": "close trapdoor",
+      "id": "sp3c0a05",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stairwell"
+        ]
+      },
+      "command": "down",
+      "id": "sp3c0a06",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Corridor",
+          "A trapdoor stands open in the floor"
+        ]
+      },
+      "command": "up",
+      "id": "sp3c0001",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The edges of the room soften."
+        ]
+      },
+      "command": "take off spectacles",
+      "id": "sp3c0002",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A trapdoor stands open in the floor"
+        ],
+        "notContains": [
+          "a seam runs"
+        ]
+      },
+      "command": "look",
+      "id": "sp3c0003",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Receiving Room"
+        ]
+      },
+      "command": "west",
+      "id": "sp3c0004",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "THEY BUILT DOWN"
+        ]
+      },
+      "command": "examine counter",
+      "id": "sp3c0005",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Stage 1 of 3"
+        ]
+      },
+      "command": "read form",
+      "id": "sp3c0006",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The room sharpens"
+        ]
+      },
+      "command": "wear spectacles",
+      "id": "sp3c0007",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "THEY BUILT DOWN BEFORE THEY BUILT UP."
+        ]
+      },
+      "command": "examine counter",
+      "id": "sp3c0008",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stage 1 of 3."
+        ]
+      },
+      "command": "read form",
+      "id": "sp3c0009",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The edges of the room soften."
+        ]
+      },
+      "command": "take off spectacles",
+      "id": "sp3c0010",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Corridor"
+        ]
+      },
+      "command": "east",
+      "id": "sp3c0011",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stairwell"
+        ],
+        "states": [
+          "player.location = Stairwell"
+        ]
+      },
+      "command": "down",
+      "id": "sp3c0012",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Laboratory"
+        ],
+        "notContains": [
+          "a brass key"
+        ]
+      },
+      "command": "south",
+      "id": "sp3c0013",
+      "type": "turn"
+    }
+  ],
+  "id": "sp3cs0ff",
+  "ordinal": 2,
+  "parent": "wbro4k9z"
+}
