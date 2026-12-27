@@ -24,6 +24,15 @@ story
     play sound fungus-eat
   end on
 
+  on every turn while the trapdoor is revealed and not the player wears the spectacles
+    change the trapdoor to hidden
+    remove the trapdoor
+    remove the glass case
+    phrase spectacles-off
+      The edges of the room soften. Whatever the lenses were showing you is
+      gone, or was never there.
+  end on
+
 ## ===========================================================================
 ## THE WARD — upper level
 ## ===========================================================================
@@ -88,7 +97,7 @@ create the Laboratory aka lab
     One of the glass cases, mounted on the far wall, holds something you
     missed before: a brass key, suspended on a wire inside the glass.
 
-  phrase detail while the glass case is shattered:
+  phrase detail while the glass case is shattered and the glass case is in the Laboratory:
     You see the shattered remains of the glass case.
 
   phrase detail while not normal:
@@ -228,7 +237,7 @@ create the spectacles aka glasses, lenses, specs, corrective lenses
 
   Wire-rimmed with thick lenses. They feel heavier than they should.
 
-  after the player wearing, once
+  after the player wearing
     change the trapdoor to revealed
     move the trapdoor to the Corridor
     move the glass case to the Laboratory
@@ -241,7 +250,7 @@ create the spectacles aka glasses, lenses, specs, corrective lenses
 create the trapdoor aka trap door, hatch, door in floor
   a thing, singular
   scenery
-  states: hidden, revealed
+  states, reversible: hidden, revealed
 
   A heavy trapdoor set into the floor, propped open against the wall. A
   recessed handle is set into the frame. Stairs descend into darkness.
