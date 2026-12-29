@@ -20,10 +20,13 @@ import { STORY_VERSION, BUILD_DATE } from './version.js';
 // The compiled story, generated beside this file at build time exactly as
 // version.ts is.
 import { storyIR } from './story-ir.js';
-// custom-entry: the page-side mood overlay (docs/adr/0001, issue #2). The only
-// change from the devkit template is this import and the startMood() call after
-// client.initialize(). Re-check both against the template after every engine bump.
+// custom-entry: the page-side mood overlay (docs/adr/0001, issue #2) and cue
+// player (docs/adr/0002, issue #9). The only changes from the devkit template are
+// these two imports, the startMood() call after client.initialize() and the
+// playEveryCue() call after client.connectEngine(). Re-check them against the
+// template after every engine bump.
 import { startMood } from './mood.js';
+import { playEveryCue } from './cues.js';
 
 const THEME_STORAGE_KEY = 'fever-dream-sharpee-theme';
 ThemeManager.applyEarlyTheme(THEME_STORAGE_KEY);
@@ -40,7 +43,7 @@ function pinnedPlaySeed(): number | undefined {
 
 /**
  * Outcome forcings for this boot (ADR-299 D5), or undefined on a published
- * page. The Sharpee IDE sets this global when replaying a forced branch of the
+ * page. Chord Ava sets this global when replaying a forced branch of the
  * skein, so the live story reproduces the counterfactual the author asked for
  * rather than whatever the pinned seed would have drawn.
  *
@@ -179,7 +182,7 @@ async function start(): Promise<void> {
   if (story.extendLanguage) story.extendLanguage(language);
 
   const perceptionService = new PerceptionService();
-  // Pinned play seed (ADR-299 D5): the Sharpee IDE's play surface sets this
+  // Pinned play seed (ADR-299 D5): Chord Ava's play surface sets this
   // global before any client script runs, so every boot — including restart
   // reboots, which re-run start() — executes at the skein's one pinned seed.
   // A published page never defines it and boots at the clock as before.
@@ -195,6 +198,7 @@ async function start(): Promise<void> {
   applyPinnedPlayForces(engine);
 
   client.connectEngine(engine, world);
+  playEveryCue(client);
   engine.installStory(story);
   engine.registerSaveRestoreHooks(client.getSaveRestoreHooks());
 
